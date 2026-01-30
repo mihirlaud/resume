@@ -1,0 +1,216 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% template from: Ganesh Mohan (http://about.me/ganesh.mohan)
+%
+% author: Mihir Laud
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+% \usepackage{hyperref}
+\usepackage{fontawesome}
+\usepackage{setspace}
+\usepackage[margin=0.5in]{geometry}
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% DEFINITIONS FOR RESUME
+
+\textheight=10in
+\pagestyle{fancy}
+\raggedright
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\hoffset}{-2pt}
+\setlength{\footskip}{20pt}
+
+\def\bull{\vrule height 0.8ex width .7ex depth -.1ex }
+
+\newcommand{\contact}[3]{
+\vspace*{3pt}
+\begin{center}
+{\LARGE \scshape {#1}}\\
+\vspace{5pt}
+#2 
+\vspace{2pt}
+#3
+\end{center}
+\vspace*{-8pt}
+}
+
+\newcommand{\header}[1]{{
+\hspace*{0pt}\vspace*{6pt} \textsc{#1}} \vspace*{-6pt} 
+\lineunder
+}
+
+\newcommand{\lineunder}{
+\vspace*{-8pt} \\ \hspace*{-3pt} 
+\hrulefill \\
+}
+
+\newcommand{\content}{
+\vspace*{2pt}
+}
+
+\newcommand{\school}[5]{\vspace*{2pt}% 
+\textbf{#1} \labelitemi #2 \hfill #3 \\ #4 \hfill #5
+\vspace*{10pt}
+}
+
+\newcommand{\college}[7]{
+\textbf{#1} \textbf{---} #2 \hfill #3 \\ #4 \hfill #7 \\ #5 \\ #6 \vspace*{10pt}
+}
+
+\newcommand{\employer}[5]{{
+\vspace*{5pt}%
+\textbf{#1} \textbf{---} #2 \hfill #3\\ #4 \hfill \textit{#5} \\}
+}
+
+\newcommand{\employerheading}[3]{{
+\vspace*{5pt}%
+\textbf{#1} \textbf{---} #2 \hfill #3\\}
+}
+
+\newcommand{\employersubheading}[3]{{
+\vspace*{5pt}%
+#1, \textit{#2} \hfill \textit{#3} \\}
+}
+
+\newcommand{\project}[3]{{
+\vspace*{5pt}% 
+\textbf{#1} | \textit{#2} \hfill #3\vspace*{2pt}}
+}
+
+\renewcommand{\labelitemi}{
+$\vcenter{\hbox{\tiny$\bullet$}}$\hspace*{3pt}
+}
+
+\renewcommand{\labelitemii}{
+$\vcenter{\hbox{\tiny$\bullet$}}$\hspace*{-3pt}
+}
+
+\newenvironment{bullet-list-major}{
+\begin{list}{\labelitemii}{\setlength\leftmargin{15pt} 
+\topsep 0pt \itemsep -2pt}}{\vspace*{6pt}\end{list}
+}
+
+\newenvironment{bullet-list-minor}{
+\begin{list}{\labelitemii}{\setlength\leftmargin{20pt} 
+\topsep 0pt \itemsep -2pt}}{\vspace*{6pt}\end{list}
+}
+
+% END RESUME DEFINITIONS
+
+\begin{document}
+
+\small
+\smallskip
+\vspace*{-20pt}
+
+\contact{\textbf{Mihir Laud}}
+{\faPhone\ +1 (732) 742-4653
+\labelitemi \faEnvelope\ \href{mailto:mihirlaud@gmail.com}{mihirlaud@gmail.com}
+\labelitemi \faLinkedin\ \href{https://www.linkedin.com/in/mihirlaud/}{mihirlaud}
+\labelitemi \faGithub\ \href{https://github.com/mihirlaud}{@mihirlaud}%
+\labelitemi \faLink\ \href{https://mihirlaud.github.io}{mihirlaud.github.io}
+}
+    
+\vspace*{4pt}%
+\header{Work Experience}
+
+    \employerheading{John Deere}
+    {Dubuque, IA}{July 2024 \textbf{---} Present}
+    \employersubheading{EDP Engineer \textbf{---} Advanced R\&D}{November 2025 \textbf{---} Present}{C++, Linux, Docker, MQTT}
+	\begin{bullet-list-minor}
+    \item Extend existing autonomous vehicle display software to work with additional vehicle platforms
+    \item Improve functionality of internal tools for debugging MQTT messaging on Linux VMs
+    \end{bullet-list-minor}
+    
+    \employersubheading{EDP Engineer \textbf{---} BEV Embedded Software}{March 2025 \textbf{---} November 2025}{C, MATLAB, Git/GitHub}
+	\begin{bullet-list-minor}
+    \item Developed vehicle control software for MECA2 controllers on battery electric platforms
+    \item Led efforts to diagnose and troubleshoot AC charging issues to allow machines to charge overnight without supervision
+    \item Documented process to update onboard charger software to prevent further issues
+    \item Updated internal Deere database based on team resources to ensure consistency and accuracy of information
+    \end{bullet-list-minor}
+
+    \employersubheading{EDP Engineer \textbf{---} OI Software PV\&V}{July 2024 \textbf{---} March 2025}{Excel, Visual Basic, Python, MQTT}
+	\begin{bullet-list-minor}
+	\item Created and executed test plans for camera vision apps on test hardware and on machine
+    \item Communicated testing results to systems and software design teams through dispositioning meetings
+    \item Automated test plan generation using Visual Basic to allow creation/updating of 600+ test cases with a single button click
+    \item Developed internal MQTT tools used by enterprise teams for automated software testing
+    \end{bullet-list-minor}
+
+    \employer{Purdue Managed Ecosystem Microbial Ecology Lab}
+    {West Lafayette, IN}{May 2023 \textbf{---} July 2024}{Project Lead}{Python, Autodesk Inventor 2023, Cura}
+	\begin{bullet-list-minor}
+	\item Designed, built, and programmed a robotic liquid fractionation system for automating key processes in microbiology research
+	\item Tailored solutions for user-friendliness to maximize adoption in the microbiology community
+    \item Reduced cost of prototype by over 95\% through off-the-shelf electronics and custom 3D printed structural components
+    \item Achieved results comparable to human performance with 5\% error with $\pm$0.050 mL precision
+    \end{bullet-list-minor}
+    
+    \employer{Collins Aerospace}
+    {Cedar Rapids, IA}{May 2022 \textbf{---} December 2022}{Software Engineering Co-op}{Python, Subversion, VectorCAST}
+	\begin{bullet-list-minor}
+	\item Generated test cases for verification of high-level requirements for Flight Management Systems software
+	\item Wrote automated Python test scripts to execute on virtual testbed and provide documentation through error dispositions
+	\item Initiated peer reviews for code changes and revised scripts based on feedback from senior engineers
+    \end{bullet-list-minor}
+
+    \employer{Purdue Autonomous Intelligent Multi-Agent Systems Lab}
+    {West Lafayette, IN}{September 2021 \textbf{---} May 2022}{Undergraduate Research Assistant}{C++, Python, ROS}
+	\begin{bullet-list-minor}
+	\item Developed C++ ROS flight controller for Pixhawk flight computer using PID control system and motion-capture camera data
+	\item Implemented and tested controller in lab setting on custom camera-enabled quadrotor platform, achieving $\pm$2 cm accuracy
+	\item Presented weekly on progress and documented results each semester through PowerPoint and video demonstrations
+    \end{bullet-list-minor}
+
+\vspace{4pt}
+\header{Education}
+    \college{Purdue University}{West Lafayette, IN}{September 2020 \textbf{---} May 2024}
+    {\textit{B.S. in Aeronautical \& Astronautical Engineering}}
+    {}{} 
+    {GPA: 3.9/4.0}
+
+\vspace*{4pt}%
+\header{Projects}
+    \project{MENACE-rs}{Rust, WebAssembly, HTML, CSS}{}
+	\begin{bullet-list-minor}
+    \item Recreation of Donald Michie's 1961 MENACE computer using modern Rust libraries, WebAssembly, and HTML
+    \item Website teaches itself to play tic-tac-toe at human level through reinforcement learning
+    \item Demonstrates learning of strategy in less than 80 games played on average
+    \end{bullet-list-minor}
+
+    \project{Mercury}{C++}{}
+	\begin{bullet-list-minor}
+    \item Lightweight C++ library developed for the VEX Robotics Competition 2023-2024 season
+    \item Enables thread-safe, asynchronous messaging between robot subsystems through a many-to-many publisher-subscriber pattern
+    \end{bullet-list-minor}
+
+\vspace*{4pt}%
+\header{Skills}
+    \begin{bullet-list-minor}
+    \item \textbf{Programming Languages:} C++, C, Python, Rust, MATLAB
+    \item \textbf{Software:} Git, ROS, Siemens NX, Autodesk Inventor, MS Office Suite, Vehicle Spy 3, Linux, Docker, MQTT
+    \item \textbf{Hardware:} Arduino, Raspberry Pi, MECA2, ValueCAN, Pixhawk PX4 Mini
+    \item \textbf{General:} Leadership, Presentation \& Public Speaking, Time Management, Communication, Creative Thinking
+    \end{bullet-list-minor}
+
+\end{document}
